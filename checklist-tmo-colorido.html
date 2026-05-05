@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TMO Check">
+<meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<title>Rotina TMO — Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+
+  /* Vivid accent palette */
+  --indigo:     #4f46e5;
+  --indigo-d:   #3730a3;
+  --violet:     #7c3aed;
+  --teal:       #0d9488;
+  --teal-d:     #0f766e;
+  --rose:       #e11d48;
+  --rose-d:     #be123c;
+  --amber:      #f59e0b;
+  --amber-d:    #b45309;
+  --emerald:    #059669;
+  --emerald-d:  #047857;
+  --sky:        #0284c7;
+  --sky-d:      #0369a1;
+
+  /* Light mode surfaces */
+  --bg:         #f8f7ff;
+  --surface:    #ffffff;
+  --surface2:   #f1f0ff;
+  --border:     #e0def8;
+  --border2:    #c7c4f0;
+
+  --txt:        #1e1b4b;
+  --txt2:       #4338ca;
+  --txt3:       #7c73d0;
+
+  /* Semantic colored panels */
+  --red-bg:    #fff1f2; --red-bdr:#fda4af; --red-txt:#be123c;
+  --amber-bg:  #fffbeb; --amber-bdr:#fcd34d; --amber-txt:#92400e;
+  --green-bg:  #ecfdf5; --green-bdr:#6ee7b7; --green-txt:#065f46;
+  --blue-bg:   #eff6ff; --blue-bdr:#93c5fd; --blue-txt:#1e40af;
+  --teal-bg:   #f0fdfa; --teal-bdr:#5eead4; --teal-txt:#0f766e;
+  --purple-bg: #f5f3ff; --purple-bdr:#c4b5fd; --purple-txt:#5b21b6;
+  --sky-bg:    #f0f9ff; --sky-bdr:#7dd3fc; --sky-txt:#075985;
+
+  --radius:    12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:         #0d0b1e;
+    --surface:    #15122a;
+    --surface2:   #1d1940;
+    --border:     #2d2860;
+    --border2:    #3d3870;
+
+    --txt:        #ede9fe;
+    --txt2:       #a5b4fc;
+    --txt3:       #6366f1;
+
+    --red-bg:    #2d0b14; --red-bdr:#e11d48; --red-txt:#fda4af;
+    --amber-bg:  #1f1200; --amber-bdr:#f59e0b; --amber-txt:#fcd34d;
+    --green-bg:  #022c1e; --green-bdr:#059669; --green-txt:#6ee7b7;
+    --blue-bg:   #0c1a3a; --blue-bdr:#3b82f6; --blue-txt:#93c5fd;
+    --teal-bg:   #012926; --teal-bdr:#0d9488; --teal-txt:#5eead4;
+    --purple-bg: #1a0f3a; --purple-bdr:#7c3aed; --purple-txt:#c4b5fd;
+    --sky-bg:    #071a2e; --sky-bdr:#0284c7; --sky-txt:#7dd3fc;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  background: var(--bg);
+  color: var(--txt);
+  min-height: 100dvh;
+  padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 16px);
+}
+
+/* ── HEADER ────────────────────────────────── */
+.app-header {
+  background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%);
+  padding: 14px 16px 0;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-header-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.app-logo {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,.18);
+  border: 1.5px solid rgba(255,255,255,.35);
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+}
+
+.header-text { flex: 1; }
+.app-title { font-size: 17px; font-weight: 700; color: #fff; letter-spacing: -.3px; }
+.app-subtitle { font-size: 11px; color: rgba(255,255,255,.65); font-weight: 500; letter-spacing: .5px; text-transform: uppercase; }
+
+.prog-row { display: flex; gap: 3px; padding-bottom: 0; }
+.prog-seg {
+  height: 3px; flex: 1;
+  border-radius: 99px;
+  background: rgba(255,255,255,.2);
+  transition: background .35s;
+}
+.prog-seg.done   { background: #34d399; }
+.prog-seg.active { background: #fbbf24; }
+
+/* ── NAV TABS ──────────────────────────────── */
+.nav-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  display: flex;
+  gap: 7px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.nav-scroll::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  white-space: nowrap;
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border2);
+  background: var(--surface2);
+  color: var(--txt3);
+  cursor: pointer;
+  transition: all .18s;
+  flex-shrink: 0;
+  letter-spacing: -.1px;
+}
+.nav-tab:active { transform: scale(.94); }
+.nav-tab.active {
+  background: var(--indigo);
+  color: #fff;
+  border-color: var(--indigo);
+  box-shadow: 0 2px 12px rgba(79,70,229,.4);
+}
+
+/* ── CONTENT ───────────────────────────────── */
+.content { padding: 18px 16px; max-width: 680px; margin: 0 auto; }
+
+/* ── SECTION HEADER ────────────────────────── */
+.sec-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.sec-icon-wrap {
+  width: 44px; height: 44px;
+  border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.sec-meta { flex: 1; }
+.sec-title { font-size: 19px; font-weight: 700; letter-spacing: -.4px; color: var(--txt); }
+.sec-count { font-size: 12px; font-weight: 600; color: var(--txt3); margin-top: 1px; }
+.sec-desc { font-size: 12.5px; color: var(--txt3); margin-bottom: 16px; padding-left: 56px; }
+
+/* ── DONE BANNER ───────────────────────────── */
+.done-banner {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  background: linear-gradient(90deg, #ecfdf5, #d1fae5);
+  border: 1.5px solid #6ee7b7;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 600;
+  color: #065f46;
+  margin-bottom: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  .done-banner { background: linear-gradient(90deg, #022c1e, #034426); color: #6ee7b7; border-color: #059669; }
+}
+.done-banner.show { display: flex; }
+.done-check {
+  width: 22px; height: 22px;
+  background: var(--emerald);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 13px; font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── CHECKLIST ─────────────────────────────── */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .12s, box-shadow .2s;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 4px rgba(79,70,229,.07);
+}
+.check-item:hover { border-color: var(--border2); box-shadow: 0 2px 8px rgba(79,70,229,.12); }
+.check-item:active { transform: scale(.977); }
+.check-item.checked {
+  border-color: var(--emerald);
+  background: var(--green-bg);
+  box-shadow: 0 1px 6px rgba(5,150,105,.15);
+}
+
+.chk-box {
+  width: 22px; height: 22px;
+  border: 2px solid var(--border2);
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .18s;
+  background: var(--surface);
+}
+.check-item.checked .chk-box {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(5,150,105,.2);
+}
+.chk-tick { display: none; color: #fff; font-size: 13px; font-weight: 700; }
+.check-item.checked .chk-tick { display: block; }
+
+.chk-body { flex: 1; min-width: 0; }
+.chk-label { font-size: 14px; font-weight: 600; color: var(--txt); line-height: 1.45; }
+.check-item.checked .chk-label { color: var(--green-txt); }
+.chk-detail { font-size: 12px; color: var(--txt3); margin-top: 3px; line-height: 1.45; font-weight: 400; }
+.check-item.checked .chk-detail { color: var(--emerald-d); opacity: .8; }
+
+/* ── FLOW CARD ─────────────────────────────── */
+.flow-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(79,70,229,.08);
+}
+.flow-head {
+  padding: 10px 15px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.flow-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+.branch {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+.branch-label {
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -.1px;
+}
+.branch-steps { padding: 9px 12px; display: flex; flex-direction: column; gap: 6px; }
+.branch-step {
+  font-size: 13px;
+  color: var(--txt);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  line-height: 1.45;
+}
+.step-arrow {
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  opacity: .6;
+}
+
+.sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px 10px; }
+@media (max-width: 400px) { .sub-grid { grid-template-columns: 1fr; } }
+.sub-branch { border-radius: 9px; overflow: hidden; border: 1.5px solid var(--border); }
+.sub-label { padding: 7px 10px; font-size: 11.5px; font-weight: 700; }
+.sub-steps { padding: 7px 10px; display: flex; flex-direction: column; gap: 4px; }
+.sub-step {
+  font-size: 12px;
+  color: var(--txt);
+  display: flex; gap: 6px; align-items: flex-start; line-height: 1.4;
+}
+.sub-step .step-arrow { font-size: 11px; }
+
+/* Color variants for branches */
+.v-red    .branch-label { background: var(--red-bg);    color: var(--red-txt);    border-bottom: 1.5px solid var(--red-bdr); }
+.v-amber  .branch-label { background: var(--amber-bg);  color: var(--amber-txt);  border-bottom: 1.5px solid var(--amber-bdr); }
+.v-green  .branch-label { background: var(--green-bg);  color: var(--green-txt);  border-bottom: 1.5px solid var(--green-bdr); }
+.v-blue   .branch-label { background: var(--blue-bg);   color: var(--blue-txt);   border-bottom: 1.5px solid var(--blue-bdr); }
+.v-teal   .branch-label { background: var(--teal-bg);   color: var(--teal-txt);   border-bottom: 1.5px solid var(--teal-bdr); }
+.v-purple .branch-label { background: var(--purple-bg); color: var(--purple-txt); border-bottom: 1.5px solid var(--purple-bdr); }
+.v-sky    .branch-label { background: var(--sky-bg);    color: var(--sky-txt);    border-bottom: 1.5px solid var(--sky-bdr); }
+
+.flow-head.v-red    { background: var(--red-bg);    color: var(--red-txt); }
+.flow-head.v-amber  { background: var(--amber-bg);  color: var(--amber-txt); }
+.flow-head.v-green  { background: var(--green-bg);  color: var(--green-txt); }
+.flow-head.v-blue   { background: var(--blue-bg);   color: var(--blue-txt); }
+.flow-head.v-teal   { background: var(--teal-bg);   color: var(--teal-txt); }
+.flow-head.v-purple { background: var(--purple-bg); color: var(--purple-txt); }
+.flow-head.v-sky    { background: var(--sky-bg);    color: var(--sky-txt); }
+
+.sub-label.v-blue   { background: var(--blue-bg);   color: var(--blue-txt); }
+.sub-label.v-amber  { background: var(--amber-bg);  color: var(--amber-txt); }
+.sub-label.v-teal   { background: var(--teal-bg);   color: var(--teal-txt); }
+.sub-label.v-green  { background: var(--green-bg);  color: var(--green-txt); }
+.sub-label.v-red    { background: var(--red-bg);    color: var(--red-txt); }
+.sub-label.v-purple { background: var(--purple-bg); color: var(--purple-txt); }
+
+/* Section icon gradients by color */
+.icon-red    { background: linear-gradient(135deg, #fee2e2, #fecaca); }
+.icon-amber  { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.icon-teal   { background: linear-gradient(135deg, #ccfbf1, #99f6e4); }
+.icon-blue   { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.icon-purple { background: linear-gradient(135deg, #ede9fe, #ddd6fe); }
+.icon-green  { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+.icon-sky    { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+@media (prefers-color-scheme: dark) {
+  .icon-red    { background: linear-gradient(135deg, #3b0d14, #4c1010); }
+  .icon-amber  { background: linear-gradient(135deg, #1f1200, #2d1800); }
+  .icon-teal   { background: linear-gradient(135deg, #022c26, #012420); }
+  .icon-blue   { background: linear-gradient(135deg, #0c1a3a, #0e1d40); }
+  .icon-purple { background: linear-gradient(135deg, #1a0f3a, #200e45); }
+  .icon-green  { background: linear-gradient(135deg, #022c1e, #023820); }
+  .icon-sky    { background: linear-gradient(135deg, #071a2e, #081f35); }
+}
+
+/* ── FOOTER NAV ────────────────────────────── */
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--border);
+  gap: 10px;
+}
+.nav-btn {
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border2);
+  background: var(--surface);
+  color: var(--txt);
+  cursor: pointer;
+  transition: all .16s;
+  letter-spacing: -.1px;
+  flex-shrink: 0;
+}
+.nav-btn:not(:disabled):hover {
+  background: var(--indigo);
+  color: #fff;
+  border-color: var(--indigo);
+  box-shadow: 0 3px 14px rgba(79,70,229,.35);
+}
+.nav-btn:active { transform: scale(.96); }
+.nav-btn:disabled { opacity: .25; cursor: default; pointer-events: none; }
+.nav-btn.primary {
+  background: linear-gradient(135deg, var(--indigo), var(--violet));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 3px 14px rgba(79,70,229,.35);
+}
+.page-info {
+  font-size: 12px;
+  color: var(--txt3);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  flex: 1;
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header-top">
+    <div class="app-logo">🩺</div>
+    <div class="header-text">
+      <div class="app-title">Rotina TMO</div>
+      <div class="app-subtitle">Checklist de prescrição</div>
+    </div>
+  </div>
+  <div class="prog-row" id="progressBar"></div>
+</header>
+
+<div class="nav-scroll" id="sectionNav"></div>
+<div class="content" id="content"></div>
+
+<script>
+const SECTIONS = [
+  {
+    id:"febre", label:"Febre", icon:"🌡️", color:"red",
+    checks:[
+      {id:"f1", text:"Verificar temperatura e checar neutrófilos", detail:"Valor crítico: neutrófilos < 1.000/mm³ = neutropenia febril"},
+      {id:"f2", text:"Coletar hemoculturas", detail:"Sempre antes de iniciar ATB — periférica + cateter"},
+      {id:"f3", text:"Avaliar estabilidade hemodinâmica", detail:"Hipotensão, taquicardia → indicação de Amicacina"},
+    ],
+    flows:[{
+      title:"Conduta na febre", color:"red",
+      branches:[
+        {color:"green", label:"✓ Neutrófilo > 1.000/mm³", steps:["Coletar hemoculturas","Discutir com preceptoria — ATB não obrigatório"]},
+        {color:"red", label:"⚠ Neutrófilo < 1.000/mm³ — neutropenia febril",
+         subBranches:[
+           {color:"v-blue", label:"Alogênico", steps:["Cefepime 2 g EV 8/8h","+Amicacina 15 mg/kg/d se instável"]},
+           {color:"v-amber", label:"Autólogo", steps:["Tazocin 1 fr EV 6/6h","+Amicacina 15 mg/kg/d se instável"]}
+         ]
+        }
+      ]
+    }]
+  },
+  {
+    id:"pa", label:"PA", icon:"💓", color:"amber",
+    checks:[
+      {id:"pa1", text:"Checar PA e comparar com basal do paciente", detail:""},
+      {id:"pa2", text:"Hipertensão: pensar microangiopatia trombótica e hipervolemia", detail:"Avaliar BH acumulado, peso, esquizócitos"},
+      {id:"pa3", text:"Hipotensão: rastrear causa (CRS, sepse, medicamentosa, hipovolemia)", detail:""},
+    ],
+    flows:[{
+      title:"Fluxo de pressão arterial", color:"amber",
+      branches:[
+        {color:"amber", label:"↑ Hipertensão", steps:["Microangiopatia trombótica?","Hipervolemia — checar BH acumulado e peso"]},
+        {color:"red", label:"↓ Hipotensão", steps:["CRS (síndrome de liberação de citocinas)?","Sepse / infecção?","Medicamentosa?","Hipovolemia → repor volume criteriosamente"]}
+      ]
+    }]
+  },
+  {
+    id:"sat", label:"Saturação", icon:"💨", color:"sky",
+    checks:[
+      {id:"s1", text:"Checar SpO₂ e sintomas respiratórios", detail:"Dispneia, ortopneia, esforço ventilatório"},
+      {id:"s2", text:"Investigar causas se saturação baixa", detail:"Hipervolemia, CRS grau ≥ 2, pneumonia"},
+    ],
+    flows:[{
+      title:"Saturação baixa — diferencial", color:"sky",
+      branches:[
+        {color:"blue", label:"💧 Hipervolemia", steps:["BH positivo? Ganho de peso?","Considerar furosemida EV"]},
+        {color:"red", label:"🔥 CRS grau ≥ 2", steps:["Avaliar critérios diagnósticos de CRS","Discutir com preceptoria"]},
+        {color:"amber", label:"🫁 Pneumonia", steps:["Febre + infiltrado em imagem?","Ampliar cobertura ATB se indicado"]}
+      ]
+    }]
+  },
+  {
+    id:"bh", label:"BH", icon:"⚖️", color:"teal",
+    checks:[
+      {id:"bh1", text:"Calcular BH das últimas 24h e acumulado", detail:""},
+      {id:"bh2", text:"Pesar paciente diariamente", detail:"Ganho > 1 kg/dia → alerta de retenção hídrica"},
+      {id:"bh3", text:"Avaliar sinais de hipervolemia", detail:"Dispneia, ortopneia, edema periférico"},
+      {id:"bh4", text:"Se sinais e fatores de risco: pensar VOD/SOS", detail:"Hiperbilirrubinemia + ganho de peso + hepatomegalia/dor em HD"},
+      {id:"bh5", text:"Considerar furosemida EV se dessaturação, ortopneia ou edema com desconforto de marcha", detail:"Dose conforme função renal — discutir com preceptoria"},
+    ],
+    flows:[]
+  },
+  {
+    id:"transf", label:"Transfusão", icon:"🩸", color:"red",
+    checks:[
+      {id:"t1", text:"Checar Hb do dia", detail:"CH irradiado e filtrado se Hb < 7 g/dL ou sintomático"},
+      {id:"t2", text:"Checar plaquetas do dia", detail:""},
+      {id:"t3", text:"Definir indicação de plaquetas (aférese irradiada/leucorreduzida)", detail:""},
+    ],
+    flows:[{
+      title:"Critérios transfusionais", color:"red",
+      branches:[
+        {color:"red", label:"🔴 CH irradiado e filtrado", steps:["Hb < 7 g/dL","OU sintomático: dispneia, taquicardia, angina"]},
+        {color:"purple", label:"🟣 Plaquetas — aférese irradiada/leucorreduzida", steps:["Plt < 10.000/mm³","OU < 20.000/mm³ + febre","OU < 30.000/mm³ + sangramento grau > 1"]}
+      ]
+    }]
+  },
+  {
+    id:"eletro", label:"Eletrolíticos", icon:"⚡", color:"blue",
+    checks:[
+      {id:"e1", text:"Checar K⁺ e repor se necessário", detail:""},
+      {id:"e2", text:"Checar Mg²⁺ — especialmente em uso de ciclosporina", detail:"Hipomagnesemia frequente com CsA; infrequente com sirolimus"},
+      {id:"e3", text:"Avaliar hidratação se LRA pré-renal ou desidratação", detail:"Creatinina, diurese, mucosas, turgor cutâneo"},
+    ],
+    flows:[]
+  },
+  {
+    id:"sintomas", label:"Sintomas", icon:"💊", color:"amber",
+    checks:[
+      {id:"sy1", text:"Emese: checar antiemético em uso (meia-vida e classe)", detail:"Direcionar resgates e repique de longa ação conforme esquema vigente"},
+      {id:"sy2", text:"Dor: classificar tipo — pontual ou por insulto persistente", detail:"⚠ Evitar tramadol: emetogênico e antagoniza opiáceos mais fortes"},
+      {id:"sy3", text:"Diarreia: checar características e contexto clínico", detail:"Investigar Clostridioides antes de usar antidiarreicos"},
+    ],
+    flows:[
+      {
+        title:"Manejo da dor", color:"amber",
+        branches:[
+          {color:"blue", label:"📍 Dor pontual (procedimento, cefaleia esporádica)", steps:["Analgésicos comuns","Morfina EV em baixa dose se necessário"]},
+          {color:"amber", label:"🔁 Dor por insulto persistente (mucosite, infecção)", steps:["Buprenorfina transdérmica 10 mcg/h semanal","Morfina 2–4 mg EV resgate 4/4h","Evitar tramadol"]}
+        ]
+      },
+      {
+        title:"Diarreia — diagnóstico diferencial", color:"teal",
+        branches:[
+          {color:"green", label:"✅ Conduta geral", steps:["Metamucil 1 sachê 12/12h","Investigar causa pelo contexto clínico"]},
+          {color:"teal", label:"💊 Clostridioides descartado", steps:["Racecadotrila 100 mg até 6/6h","Evitar loperamida em quadros infecciosos"]},
+          {color:"amber", label:"🔍 Diagnóstico diferencial", steps:["Mucosite oral/intestinal","Clostridioides difficile","DECH aguda intestinal","Toxicidade por micofenolato"]}
+        ]
+      }
+    ]
+  },
+  {
+    id:"imuno", label:"Imunossupressão", icon:"🛡️", color:"purple",
+    checks:[
+      {id:"i1", text:"Sirolimus: checar início conforme protocolo", detail:""},
+      {id:"i2", text:"Sirolimus: último nível sérico e último ajuste de dose", detail:""},
+      {id:"i3", text:"Sirolimus: programar próximo nível sérico", detail:""},
+      {id:"i4", text:"Corticoterapia: documentar data de início", detail:""},
+      {id:"i5", text:"Corticoterapia: registrar dose (mg/kg/d) e via de administração", detail:""},
+      {id:"i6", text:"Corticoterapia: registrar indicação clínica", detail:"Ex.: DECH aguda grau II-IV, CRS, etc."},
+      {id:"i7", text:"Corticoterapia: programar esquema de desmame", detail:"Checar plano de redução gradual conforme resposta clínica"},
+    ],
+    flows:[]
+  },
+  {
+    id:"quimio", label:"Quimioterapia", icon:"💉", color:"red",
+    checks:[
+      {id:"q1", text:"Checar drogas, datas, doses e dados do paciente no protocolo", detail:""},
+      {id:"q2", text:"Checar quimios do dia anterior a realizar hoje", detail:"Confirmar se foram administradas ou se há pendência"},
+      {id:"q3", text:"Prescrever quimios do dia anterior que precisam ser lançadas hoje", detail:""},
+      {id:"q4", text:"Avaliar necessidade de ajuste de dose", detail:"Função renal, QTc (ciclofosfamida em alta dose), lesão hepática — conforme preceptoria"},
+    ],
+    flows:[]
+  },
+  {
+    id:"cmv", label:"CMV", icon:"🦠", color:"teal",
+    checks:[
+      {id:"c1", text:"Iniciar monitoramento semanal após enxertia neutrofílica ou D+21", detail:"Coleta recomendada às segundas-feiras → resultado esperado às terças"},
+      {id:"c2", text:"Checar carga viral da semana", detail:"Resultado geralmente disponível na terça-feira"},
+      {id:"c3", text:"Avaliar início de ganciclovir", detail:"CV > 1.000 cópias/mL; ou > 500 cópias/mL se corticoide em alta dose"},
+      {id:"c4", text:"Se em uso de ganciclovir: documentar dia e dose", detail:""},
+      {id:"c5", text:"Avaliar término do tratamento", detail:"CV < 1.000 cópias/mL (ou < 500 se suspeita de doença por CMV)"},
+    ],
+    flows:[{
+      title:"Manejo do CMV", color:"teal",
+      branches:[
+        {color:"teal", label:"📅 Monitoramento", steps:["Iniciar após enxertia neutrofílica ou D+21","Coleta semanal às segundas-feiras","Resultado esperado às terças-feiras"]},
+        {color:"amber", label:"▶ Iniciar ganciclovir se:", steps:["CV > 1.000 cópias/mL","OU CV > 500 cópias/mL + corticoide em alta dose"]},
+        {color:"green", label:"⏹ Suspender ganciclovir se:", steps:["CV < 1.000 cópias/mL","OU < 500 cópias/mL se suspeita de doença por CMV"]}
+      ]
+    }]
+  }
+];
+
+let current = 0;
+const checked = {};
+
+function allDone(s){ return s.checks.length>0 && s.checks.every(c=>checked[c.id]); }
+
+function renderProgress(){
+  document.getElementById("progressBar").innerHTML = SECTIONS.map((s,i)=>{
+    const cls = allDone(s)?"done":i===current?"active":"";
+    return `<div class="prog-seg ${cls}"></div>`;
+  }).join("");
+}
+
+function renderNav(){
+  document.getElementById("sectionNav").innerHTML = SECTIONS.map((s,i)=>
+    `<button class="nav-tab ${i===current?"active":""}" onclick="go(${i})">${s.icon} ${s.label}</button>`
+  ).join("");
+  setTimeout(()=>{
+    const nav = document.getElementById("sectionNav");
+    const active = nav.querySelector(".active");
+    if(active) active.scrollIntoView({inline:"center", behavior:"smooth"});
+  }, 60);
+}
+
+function renderSubBranch(sb){
+  return `<div class="sub-branch">
+    <div class="sub-label ${sb.color}">${sb.label}</div>
+    <div class="sub-steps">${sb.steps.map(st=>`
+      <div class="sub-step"><span class="step-arrow">→</span><span>${st}</span></div>`).join("")}
+    </div>
+  </div>`;
+}
+
+function renderBranch(b){
+  if(b.subBranches){
+    return `<div class="branch v-${b.color}">
+      <div class="branch-label">${b.label}</div>
+      <div class="sub-grid">${b.subBranches.map(renderSubBranch).join("")}</div>
+    </div>`;
+  }
+  return `<div class="branch v-${b.color}">
+    <div class="branch-label">${b.label}</div>
+    <div class="branch-steps">${b.steps.map(st=>`
+      <div class="branch-step"><span class="step-arrow">→</span><span>${st}</span></div>`).join("")}
+    </div>
+  </div>`;
+}
+
+function renderFlow(f){
+  return `<div class="flow-card">
+    <div class="flow-head v-${f.color}">⬡ &nbsp;${f.title}</div>
+    <div class="flow-body">${f.branches.map(renderBranch).join("")}</div>
+  </div>`;
+}
+
+function renderSection(){
+  const s = SECTIONS[current];
+  const done = allDone(s);
+  const totalDone = SECTIONS.filter(allDone).length;
+
+  document.getElementById("content").innerHTML = `
+    <div class="sec-header">
+      <div class="sec-icon-wrap icon-${s.color}">${s.icon}</div>
+      <div class="sec-meta">
+        <div class="sec-title">${s.label}</div>
+        <div class="sec-count">${s.checks.filter(c=>checked[c.id]).length} / ${s.checks.length} itens · ${totalDone}/${SECTIONS.length} seções</div>
+      </div>
+    </div>
+    <div class="sec-desc">Marque cada item conforme avalia o paciente</div>
+
+    <div class="done-banner ${done?"show":""}">
+      <div class="done-check">✓</div>
+      Todos os itens desta seção foram verificados
+    </div>
+
+    <div class="checklist">
+      ${s.checks.map(c=>`
+        <div class="check-item ${checked[c.id]?"checked":""}" onclick="toggle('${c.id}')">
+          <div class="chk-box"><span class="chk-tick">✓</span></div>
+          <div class="chk-body">
+            <div class="chk-label">${c.text}</div>
+            ${c.detail?`<div class="chk-detail">${c.detail}</div>`:""}
+          </div>
+        </div>`).join("")}
+    </div>
+
+    ${s.flows.map(renderFlow).join("")}
+
+    <div class="footer-nav">
+      <button class="nav-btn" onclick="go(${current-1})" ${current===0?"disabled":""}>← Anterior</button>
+      <span class="page-info">${current+1} de ${SECTIONS.length}</span>
+      <button class="nav-btn ${current<SECTIONS.length-1?"primary":""}" onclick="go(${current+1})" ${current===SECTIONS.length-1?"disabled":""}>Próximo →</button>
+    </div>
+  `;
+}
+
+function toggle(id){
+  checked[id] = !checked[id];
+  render();
+}
+function go(idx){
+  if(idx<0||idx>=SECTIONS.length) return;
+  current = idx;
+  render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function render(){
+  renderProgress();
+  renderNav();
+  renderSection();
+}
+
+render();
+</script>
+</body>
+</html>
